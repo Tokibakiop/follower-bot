@@ -1,0 +1,17 @@
+@bot.message_handler(commands=['admin'])
+def admin_panel(message):
+
+    if message.from_user.id not in ADMINS:
+        return
+
+    markup = telebot.types.ReplyKeyboardMarkup(resize_keyboard=True)
+
+    markup.row("📊 Stats", "👥 Users")
+    markup.row("📋 Orders", "📨 Broadcast")
+    markup.row("🚫 Ban User", "⚙️ Settings")
+
+    bot.send_message(
+        message.chat.id,
+        "🛡️ Admin Panel",
+        reply_markup=markup
+    )
