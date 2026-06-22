@@ -1,0 +1,33 @@
+@bot.message_handler(commands=['start'])
+def start(message):
+
+    if not check_join(message.from_user.id):
+
+        markup = telebot.types.InlineKeyboardMarkup()
+
+        markup.add(
+            telebot.types.InlineKeyboardButton(
+                "📢 Join Channel",
+                url="https://t.me/yourchannel"
+            )
+        )
+
+        markup.add(
+            telebot.types.InlineKeyboardButton(
+                "✅ Verify",
+                callback_data="verify"
+            )
+        )
+
+        bot.send_message(
+            message.chat.id,
+            "🚫 Please join our channel first.",
+            reply_markup=markup
+        )
+
+        return
+
+    bot.send_message(
+        message.chat.id,
+        "👋 Welcome!"
+    )
